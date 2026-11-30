@@ -25,8 +25,8 @@
     --accent: #a3302a;    /* 深胭脂红 */
     --accent-soft: #f4e2dc;
     --on-accent: #fff;
-    --serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
-    --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    --serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", Georgia, serif, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji";
+    --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji";
     --fs: clamp(18px, 14px + 0.9vw, 26px);
     --dock-h: 76px;
   }
@@ -163,6 +163,9 @@
   .sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 41; background: var(--sheet); border-radius: 22px 22px 0 0;
     padding: 10px max(20px, env(safe-area-inset-left)) calc(20px + env(safe-area-inset-bottom)); transform: translateY(105%); transition: transform .24s cubic-bezier(.2,.8,.2,1);
     max-width: 720px; margin: 0 auto; }
+  .sheet-x { position: absolute; top: 8px; right: max(10px, env(safe-area-inset-right)); background: var(--wash); width: 40px; height: 40px; }
+  .sheet-x::before { content: ""; position: absolute; inset: -4px; }
+  .sheet h3, .reader-title { padding-right: 48px; }
   .grab { width: 38px; height: 5px; border-radius: 3px; background: var(--rule); margin: 0 auto 14px; }
   .open .sheet-bg { opacity: 1; pointer-events: auto; }
   .open .sheet { transform: none; }
@@ -185,6 +188,60 @@
   .switch input:checked::after { left: 23px; }
   .switch small { display: block; font-size: .75em; color: var(--muted); }
 
+  /* ---------- 常用 ---------- */
+  .search { margin-top: 16px; display: flex; align-items: center; gap: 8px; background: var(--wash); border-radius: 14px; padding: 0 14px; }
+  .search svg { width: 18px; height: 18px; color: var(--muted); flex: none; }
+  .search input { flex: 1; min-width: 0; border: 0; background: transparent; outline: none; min-height: 46px; }
+  .search input::placeholder { color: var(--muted); }
+  .tagbar { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 12px -20px 0; padding: 2px 20px; }
+  .tagbar::-webkit-scrollbar { display: none; }
+  .tagbtn { flex: none; min-height: 40px; padding: 0 14px; border-radius: 99px; border: 1px solid var(--rule); background: transparent; font-size: .84em; color: var(--ink2); white-space: nowrap; }
+  .tagbtn[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .tagbtn.add { color: var(--accent); border-style: dashed; }
+  .notes { list-style: none; margin: 14px 0 0; padding: 0; }
+  .note { border-bottom: 1px solid var(--rule); }
+  .note button { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 16px 0 15px; }
+  .note .nt { font-family: var(--serif); font-weight: 700; font-size: 1em; letter-spacing: .02em; word-break: break-word; }
+  .note .np { color: var(--ink2); font-size: .8em; margin-top: 4px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: break-word; }
+  .note .nm { font-size: .66em; color: var(--muted); margin-top: 6px; letter-spacing: .03em; }
+  .note:first-child { border-top: 1px solid var(--ink); }
+  mark { background: var(--accent-soft); color: inherit; border-radius: 3px; padding: 0 1px; }
+
+  .sheet.tall { max-height: 92vh; max-height: 92dvh; overflow-y: auto; overscroll-behavior: contain; }
+  .reader-title { font-family: var(--serif); font-weight: 700; font-size: 1.25em; line-height: 1.35; margin: 2px 0 6px; word-break: break-word; }
+  .reader-meta { font-size: .7em; color: var(--muted); margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--rule); }
+  .md { word-break: break-word; }
+  .md h1, .md h2, .md h3 { font-family: var(--serif); line-height: 1.35; margin: 1.1em 0 .4em; }
+  .md h1 { font-size: 1.12em; } .md h2 { font-size: 1.04em; } .md h3 { font-size: .96em; color: var(--accent); }
+  .md p { margin: .5em 0; }
+  .md ul, .md ol { margin: .4em 0; padding-left: 1.4em; }
+  .md li { margin: .25em 0; }
+  .md li::marker { color: var(--accent); }
+  .md code { font-family: ui-monospace, Menlo, monospace; font-size: .86em; background: var(--wash); border-radius: 5px; padding: 1px 5px; }
+  .md hr { border: 0; border-top: 1px solid var(--rule); margin: 1em 0; }
+  .md blockquote { margin: .6em 0; padding: 6px 14px; background: var(--wash); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; }
+  .md .tblwrap { overflow-x: auto; margin: .6em 0; -webkit-overflow-scrolling: touch; }
+  .md table { border-collapse: collapse; font-size: .86em; min-width: 100%; }
+  .md th, .md td { border-bottom: 1px solid var(--rule); padding: 7px 10px; text-align: left; white-space: nowrap; }
+  .md th { border-bottom: 1.5px solid var(--ink); }
+  .md > :first-child { margin-top: 0; }
+  .tools { display: flex; gap: 8px; margin-top: 20px; flex-wrap: wrap; }
+  .tools .btn { flex: 1 1 0; min-width: 0; padding: 0 10px; }
+  .editor-title { font-family: var(--serif); font-weight: 700; }
+  textarea.field.big { min-height: 42vh; font-size: .92em; line-height: 1.6; }
+  .field-label { display: block; font-size: .72em; color: var(--muted); letter-spacing: .08em; margin: 14px 0 6px; }
+  .newbtn { width: 100%; min-height: 56px; border: 0; border-radius: 26px; background: var(--sheet); box-shadow: 0 0 0 1px var(--rule), 0 8px 24px rgba(31,27,22,.08);
+    display: flex; align-items: center; gap: 12px; padding: 6px 6px 6px 18px; color: var(--muted); text-align: left; }
+  .newbtn span:first-child { flex: 1; }
+  .newbtn .send { pointer-events: none; }
+  [data-theme="dark"] .newbtn { box-shadow: 0 0 0 1px var(--rule); }
+  .tagedit { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .tagedit .field { min-height: 46px; }
+  .tagedit button { flex: none; min-width: 64px; min-height: 46px; border: 0; border-radius: 12px; background: var(--wash); color: var(--accent); font-weight: 600; }
+  .menu-item { display: flex; width: 100%; align-items: center; gap: 12px; min-height: 56px; border: 0; border-bottom: 1px solid var(--rule); background: none; text-align: left; padding: 0 4px; }
+  .menu-item small { display: block; color: var(--muted); font-size: .72em; }
+  .menu-item .ic { width: 36px; height: 36px; border-radius: 10px; background: var(--wash); display: grid; place-items: center; flex: none; }
+
   /* ---------- 撤销提示 ---------- */
   .toast { position: fixed; left: 50%; bottom: calc(var(--dock-h) + 18px + env(safe-area-inset-bottom)); transform: translate(-50%, 20px);
     z-index: 35; background: var(--ink); color: var(--paper); border-radius: 99px; padding: 0 6px 0 18px; display: flex; align-items: center; gap: 6px;
@@ -202,6 +259,9 @@
         <div class="kicker">随手单</div>
         <div class="day" id="today"></div>
       </div>
+      <button class="ghost" id="menuBtn" aria-label="更多：备份与设置">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      </button>
       <button class="ghost" id="themeBtn" aria-label="切换深色模式">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7z"/></svg>
       </button>
@@ -209,6 +269,7 @@
     <nav class="tabs" role="tablist">
       <button class="tab" role="tab" data-tab="shop" aria-selected="true">购物 <span class="n" id="shopCount">0</span></button>
       <button class="tab" role="tab" data-tab="memo" aria-selected="false">备忘 <span class="n" id="memoCount">0</span></button>
+      <button class="tab" role="tab" data-tab="notes" aria-selected="false">常用 <span class="n" id="notesCount">0</span></button>
     </nav>
   </div>
 </header>
@@ -230,6 +291,16 @@
     <div id="memoList"></div>
     <p class="foot">完成的 24 小时后自动清掉，开了“保留”的除外<br>数据只存在这台设备上</p>
   </section>
+
+  <section id="notesView" hidden>
+    <label class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="noteSearch" type="text" placeholder="搜索标题和内容" enterkeyhint="search" aria-label="搜索">
+    </label>
+    <div class="tagbar" id="tagbar"></div>
+    <div id="noteList"></div>
+    <p class="foot">常用内容不会自动清理<br>记得偶尔用右上角菜单「导出备份」</p>
+  </section>
 </main>
 
 <div class="dock">
@@ -240,6 +311,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
       </button>
     </form>
+    <button class="newbtn" id="newNoteBtn" type="button" hidden><span>新建一篇，可直接粘贴…</span><span class="send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
     <form class="composer" id="memoForm" autocomplete="off" hidden>
       <textarea id="memoInput" rows="1" placeholder="想到什么，记一笔…" aria-label="备忘内容"></textarea>
       <button class="send" type="submit" aria-label="记下">
@@ -251,13 +323,15 @@
 
 <div id="sheetWrap">
   <div class="sheet-bg" id="sheetBg"></div>
-  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
     <div class="grab"></div>
+    <button class="ghost sheet-x" id="sheetX" type="button" aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <h3 id="sheetTitle">编辑</h3>
     <div id="sheetBody"></div>
   </div>
 </div>
 
+<input type="file" id="importFile" accept=".json,application/json" hidden>
 <div class="toast" id="toast"><span id="toastText"></span><button id="undoBtn" type="button">撤销</button></div>
 
 <script>
@@ -308,6 +382,9 @@
     state.history = state.history || {};
     state.tab = state.tab || 'shop';
     state.open = state.open || {};
+    state.notes = state.notes || [];
+    state.tags = state.tags || ['☕ 咖啡', '🍳 做饭', '📌 其他'];
+    state.noteTag = state.noteTag || '全部';
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
   function cleanup() {
@@ -323,6 +400,7 @@
   const toastEl = document.getElementById('toast');
   function snapshot(msg) {
     undoSnap = JSON.stringify(state);
+    document.getElementById('undoBtn').hidden = false;
     document.getElementById('toastText').textContent = msg;
     toastEl.classList.add('show');
     clearTimeout(toastTimer);
@@ -523,9 +601,17 @@
   /* ---------- 编辑弹层 ---------- */
   const sheetWrap = document.getElementById('sheetWrap');
   const sheetBody = document.getElementById('sheetBody');
-  function openSheet(title) { document.getElementById('sheetTitle').textContent = title; sheetWrap.classList.add('open'); }
+  function openSheet(title, tall) {
+    document.getElementById('sheetTitle').textContent = title;
+    document.getElementById('sheetTitle').hidden = !title;
+    const sh = document.getElementById('sheet');
+    sh.classList.toggle('tall', !!tall);
+    sh.scrollTop = 0;
+    sheetWrap.classList.add('open');
+  }
   function closeSheet() { sheetWrap.classList.remove('open'); document.activeElement && document.activeElement.blur(); }
   document.getElementById('sheetBg').onclick = closeSheet;
+  document.getElementById('sheetX').onclick = closeSheet;
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
 
   function editShop(id) {
@@ -578,11 +664,24 @@
     sheetBody.innerHTML = `
       <textarea class="field" id="eText"></textarea>
       <label class="switch"><span>保留<small>开启后不会被自动清理</small></span><input type="checkbox" id="ePin"></label>
+      <button class="menu-item" id="eMove" type="button"><span class="ic">📌</span><span>移到「常用」<small>变成长期保存的内容，不会被清理</small></span></button>
       <div class="row">
         <button class="btn danger" id="eDel" type="button">删除</button>
         <button class="btn primary" id="eSave" type="button">保存</button>
       </div>`;
     const t = document.getElementById('eText');
+    document.getElementById('eMove').onclick = () => {
+      const v = t.value.trim() || m.text;
+      const lines = v.split('\n');
+      const title = lines[0].replace(/^#+\s*/, '').slice(0, 40);
+      const body = lines.length > 1 ? lines.slice(1).join('\n').trim() : '';
+      const n = { id: uid(), title, body, tag: state.tags[state.tags.length - 1] || '', pinned: false, addedAt: Date.now(), updatedAt: Date.now() };
+      snapshot('已移到「常用」');
+      state.notes.unshift(n);
+      state.memos = state.memos.filter(x => x.id !== id);
+      save(); closeSheet(); setTab('notes'); render();
+      setTimeout(() => editNote(n.id), 250);
+    };
     t.value = m.text;
     document.getElementById('ePin').checked = !!m.pinned;
     document.getElementById('eSave').onclick = () => {
@@ -598,6 +697,290 @@
     };
     openSheet('编辑备忘');
   }
+
+
+  /* ---------- 常用 ---------- */
+  // 简单的 Markdown 排版：AI 生成的 # 标题、- 列表、**粗体**、表格都能正常显示
+  function inline(t) {
+    return t
+      .replace(/`([^`]+)`/g, '<code>$1</code>')
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/__([^_]+)__/g, '<strong>$1</strong>')
+      .replace(/(^|[^*])\*([^*\s][^*]*)\*/g, '$1<em>$2</em>');
+  }
+  function md(src) {
+    const lines = esc(src).replace(/\r/g, '').split('\n');
+    let out = '', list = null, para = [];
+    const flushP = () => { if (para.length) { out += `<p>${para.map(inline).join('<br>')}</p>`; para = []; } };
+    const flushL = () => { if (list) { out += `</${list}>`; list = null; } };
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i], t = line.trim();
+      let m;
+      if (!t) { flushP(); flushL(); continue; }
+      if (/^```/.test(t)) {  // 代码块原样显示
+        flushP(); flushL();
+        const buf = []; i++;
+        while (i < lines.length && !/^```/.test(lines[i].trim())) buf.push(lines[i++]);
+        out += `<p><code style="display:block;white-space:pre-wrap">${buf.join('\n')}</code></p>`;
+        continue;
+      }
+      if (t.startsWith('|')) {  // 表格
+        flushP(); flushL();
+        const rows = [];
+        while (i < lines.length && lines[i].trim().startsWith('|')) rows.push(lines[i++].trim());
+        i--;
+        const cells = r => r.replace(/^\||\|$/g, '').split('|').map(c => inline(c.trim()));
+        const body = rows.filter(r => !/^\|?\s*:?-{2,}/.test(r.replace(/^\|/, '')));
+        if (body.length) {
+          out += '<div class="tblwrap"><table><thead><tr>' + cells(body[0]).map(c => `<th>${c}</th>`).join('') + '</tr></thead><tbody>' +
+            body.slice(1).map(r => '<tr>' + cells(r).map(c => `<td>${c}</td>`).join('') + '</tr>').join('') + '</tbody></table></div>';
+        }
+        continue;
+      }
+      if ((m = t.match(/^(#{1,6})\s+(.*)$/))) { flushP(); flushL(); const lv = Math.min(3, m[1].length); out += `<h${lv}>${inline(m[2])}</h${lv}>`; continue; }
+      if (/^(-{3,}|\*{3,}|_{3,})$/.test(t)) { flushP(); flushL(); out += '<hr>'; continue; }
+      if ((m = t.match(/^&gt;\s?(.*)$/))) { flushP(); flushL(); out += `<blockquote>${inline(m[1])}</blockquote>`; continue; }
+      if ((m = t.match(/^[-*•·]\s+(.*)$/))) { flushP(); if (list !== 'ul') { flushL(); out += '<ul>'; list = 'ul'; } out += `<li>${inline(m[1])}</li>`; continue; }
+      if ((m = t.match(/^\d+[.、)]\s*(.*)$/))) { flushP(); if (list !== 'ol') { flushL(); out += '<ol>'; list = 'ol'; } out += `<li>${inline(m[1])}</li>`; continue; }
+      flushL(); para.push(t);
+    }
+    flushP(); flushL();
+    return out;
+  }
+  const plain = s => s.replace(/[#*_`>|]/g, ' ').replace(/^\s*[-•·]\s+/gm, '').replace(/\s+/g, ' ').trim();
+  function hl(text, q) {
+    const e = esc(text);
+    if (!q) return e;
+    const qe = esc(q).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return e.replace(new RegExp(qe, 'gi'), x => `<mark>${x}</mark>`);
+  }
+
+  let noteQuery = '';
+  const searchEl = document.getElementById('noteSearch');
+  searchEl.addEventListener('input', () => { noteQuery = searchEl.value.trim(); renderNotes(); });
+
+  function renderTagbar() {
+    const bar = document.getElementById('tagbar');
+    bar.innerHTML = '';
+    if (state.noteTag !== '全部' && !state.tags.includes(state.noteTag)) state.noteTag = '全部';
+    ['全部', ...state.tags].forEach(t => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'tagbtn'; b.textContent = t;
+      b.setAttribute('aria-pressed', state.noteTag === t);
+      b.onclick = () => { state.noteTag = t; save(); renderNotes(); };
+      bar.appendChild(b);
+    });
+    const add = document.createElement('button');
+    add.type = 'button'; add.className = 'tagbtn add'; add.textContent = '＋ 标签';
+    add.onclick = manageTags;
+    bar.appendChild(add);
+  }
+
+  function renderNotes() {
+    renderTagbar();
+    const el = document.getElementById('noteList');
+    const q = noteQuery.toLowerCase();
+    let list = state.notes.filter(n => state.noteTag === '全部' || n.tag === state.noteTag);
+    if (q) list = list.filter(n => (n.title + '\n' + n.body).toLowerCase().includes(q));
+    list.sort((a, b) => (b.pinned - a.pinned) || (b.updatedAt - a.updatedAt));
+    if (!list.length) {
+      el.innerHTML = q
+        ? `<div class="empty"><b>没找到</b>换个词试试</div>`
+        : `<div class="empty">${NOTE_SVG}<b>${state.notes.length ? '这个标签下还没有内容' : '还没有常用内容'}</b>咖啡参数、食谱这类要一直留着的，放这里</div>`;
+      return;
+    }
+    const ul = document.createElement('ul'); ul.className = 'notes';
+    for (const n of list) {
+      const li = document.createElement('li'); li.className = 'note';
+      let prev = plain(n.body);
+      if (q && !n.title.toLowerCase().includes(q)) {  // 搜到的是正文，就显示命中的那一段
+        const at = prev.toLowerCase().indexOf(q);
+        if (at > 20) prev = '…' + prev.slice(at - 12);
+      }
+      li.innerHTML = `<button type="button">
+          <div class="nt">${n.pinned ? '<span class="tag">置顶</span>' : ''}${hl(n.title || '（无标题）', noteQuery)}</div>
+          ${prev ? `<div class="np">${hl(prev.slice(0, 160), noteQuery)}</div>` : ''}
+          <div class="nm">${esc(n.tag || '')}${n.tag ? ' · ' : ''}${fmtTime(n.updatedAt)}更新</div>
+        </button>`;
+      li.firstElementChild.onclick = () => openNote(n.id);
+      ul.appendChild(li);
+    }
+    el.innerHTML = '';
+    el.appendChild(ul);
+  }
+
+  function openNote(id) {
+    const n = state.notes.find(x => x.id === id);
+    if (!n) return;
+    sheetBody.innerHTML = `
+      <div class="reader-title">${esc(n.title || '（无标题）')}</div>
+      <div class="reader-meta">${esc(n.tag || '')}${n.tag ? ' · ' : ''}${fmtTime(n.updatedAt)}更新</div>
+      <div class="md">${md(n.body || '')}</div>
+      <div class="tools">
+        <button class="btn" id="rPin" type="button">${n.pinned ? '取消置顶' : '置顶'}</button>
+        <button class="btn" id="rCopy" type="button">复制</button>
+        <button class="btn primary" id="rEdit" type="button">编辑</button>
+      </div>`;
+    document.getElementById('rPin').onclick = () => { n.pinned = !n.pinned; save(); render(); openNote(id); };
+    document.getElementById('rEdit').onclick = () => editNote(id);
+    document.getElementById('rCopy').onclick = async () => {
+      try { await navigator.clipboard.writeText((n.title ? n.title + '\n\n' : '') + n.body); toastMsg('已复制'); } catch (e) { toastMsg('复制失败'); }
+    };
+    openSheet('', true);
+  }
+
+  function editNote(id) {
+    const isNew = !id;
+    const n = isNew ? { title: '', body: '', tag: state.noteTag !== '全部' ? state.noteTag : (state.tags[0] || ''), pinned: false } : state.notes.find(x => x.id === id);
+    if (!n) return;
+    let tag = n.tag;
+    sheetBody.innerHTML = `
+      <input class="field editor-title" id="nTitle" type="text" placeholder="标题（可留空，自动用第一行）">
+      <span class="field-label">标签</span>
+      <div class="cats" id="nTags" style="margin-top:0"></div>
+      <span class="field-label">内容 · 可以直接粘贴 AI 生成的格式</span>
+      <textarea class="field big" id="nBody" placeholder="比如：&#10;# V60 手冲&#10;- 豆量 15g&#10;- 水温 92°C"></textarea>
+      <div class="row">
+        ${isNew ? '<button class="btn" id="nCancel" type="button">取消</button>' : '<button class="btn danger" id="nDel" type="button">删除</button>'}
+        <button class="btn primary" id="nSave" type="button">保存</button>
+      </div>`;
+    const tEl = document.getElementById('nTitle'), bEl = document.getElementById('nBody'), tagsEl = document.getElementById('nTags');
+    tEl.value = n.title; bEl.value = n.body;
+    const drawTags = () => {
+      tagsEl.innerHTML = '';
+      state.tags.forEach(t => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'cat-opt'; b.textContent = t;
+        b.setAttribute('aria-pressed', t === tag);
+        b.onclick = () => { tag = t; drawTags(); };
+        tagsEl.appendChild(b);
+      });
+    };
+    drawTags();
+    document.getElementById('nSave').onclick = () => {
+      let title = tEl.value.trim(), body = bEl.value.replace(/\s+$/, '');
+      if (!title && !body.trim()) return;
+      if (!title) {  // 没写标题：拿正文第一行当标题
+        const lines = body.split('\n');
+        const first = lines.findIndex(l => l.trim());
+        title = lines[first].trim().replace(/^#+\s*/, '').replace(/\*\*/g, '').slice(0, 40);
+        if (/^#+\s/.test(lines[first].trim())) body = lines.slice(first + 1).join('\n').replace(/^\s*\n/, '');
+      }
+      if (isNew) {
+        const nn = { id: uid(), title, body, tag, pinned: false, addedAt: Date.now(), updatedAt: Date.now() };
+        state.notes.unshift(nn);
+        save(); render(); openNote(nn.id);
+      } else {
+        Object.assign(n, { title, body, tag, updatedAt: Date.now() });
+        save(); render(); openNote(n.id);
+      }
+    };
+    if (isNew) document.getElementById('nCancel').onclick = closeSheet;
+    else document.getElementById('nDel').onclick = () => {
+      snapshot(`已删除“${n.title}”`);
+      state.notes = state.notes.filter(x => x.id !== n.id);
+      save(); closeSheet(); render();
+    };
+    openSheet(isNew ? '新建常用内容' : '编辑', true);
+  }
+  document.getElementById('newNoteBtn').onclick = () => editNote(null);
+
+  function manageTags() {
+    const draw = () => {
+      sheetBody.innerHTML = `
+        <div id="tagRows"></div>
+        <span class="field-label">新标签 · 可以加 emoji，比如 🍰 甜点</span>
+        <div class="tagedit"><input class="field" id="newTag" type="text" placeholder="新标签名" enterkeyhint="done"><button type="button" id="addTag">添加</button></div>
+        <div class="row"><button class="btn primary" id="tagsDone" type="button">完成</button></div>`;
+      const rows = document.getElementById('tagRows');
+      state.tags.forEach((t, idx) => {
+        const r = document.createElement('div'); r.className = 'tagedit';
+        r.innerHTML = `<input class="field" type="text"><button type="button">删除</button>`;
+        const inp = r.firstElementChild; inp.value = t;
+        inp.onchange = () => {
+          const v = inp.value.trim();
+          if (!v || (v !== t && state.tags.includes(v))) { inp.value = t; return; }
+          state.tags[idx] = v;
+          state.notes.forEach(n => { if (n.tag === t) n.tag = v; });
+          if (state.noteTag === t) state.noteTag = v;
+          save(); render(); draw();
+        };
+        r.lastElementChild.onclick = () => {
+          const used = state.notes.filter(n => n.tag === t).length;
+          snapshot(used ? `已删除标签，${used} 篇内容变成无标签` : '已删除标签');
+          state.tags.splice(idx, 1);
+          state.notes.forEach(n => { if (n.tag === t) n.tag = ''; });
+          save(); render(); draw();
+        };
+        rows.appendChild(r);
+      });
+      const add = () => {
+        const v = document.getElementById('newTag').value.trim();
+        if (!v || state.tags.includes(v)) return;
+        state.tags.push(v); save(); render(); draw();
+      };
+      document.getElementById('addTag').onclick = add;
+      document.getElementById('newTag').addEventListener('keydown', e => { if (e.key === 'Enter') add(); });
+      document.getElementById('tagsDone').onclick = () => { document.activeElement && document.activeElement.blur(); closeSheet(); };
+    };
+    draw();
+    openSheet('管理标签');
+  }
+
+  /* ---------- 菜单：备份 ---------- */
+  function toastMsg(msg) {
+    undoSnap = null;
+    document.getElementById('toastText').textContent = msg;
+    document.getElementById('undoBtn').hidden = true;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { toastEl.classList.remove('show'); document.getElementById('undoBtn').hidden = false; }, 2200);
+  }
+  async function exportBackup() {
+    const d = new Date();
+    const name = `随手单备份-${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}.json`;
+    const data = JSON.stringify({ app: 'pocket-list', version: 1, exportedAt: d.toISOString(), state }, null, 1);
+    const file = new File([data], name, { type: 'application/json' });
+    // iPhone 上用系统分享面板，可以“存储到文件”（iCloud 云盘）或发给自己
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file], title: name }); closeSheet(); return; } catch (e) { if (e.name === 'AbortError') return; }
+    }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(file); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    closeSheet(); toastMsg('备份已下载');
+  }
+  const importEl = document.getElementById('importFile');
+  importEl.addEventListener('change', async () => {
+    const f = importEl.files[0]; importEl.value = '';
+    if (!f) return;
+    try {
+      const j = JSON.parse(await f.text());
+      const s = j.state || j;
+      if (!Array.isArray(s.notes) && !Array.isArray(s.shop)) throw new Error('bad');
+      snapshot('已导入备份');
+      // 合并：已有的不重复，备份里多出来的加进来
+      const merge = (a, b) => { const ids = new Set(a.map(x => x.id)); return a.concat((b || []).filter(x => !ids.has(x.id))); };
+      state.notes = merge(state.notes, s.notes);
+      state.memos = merge(state.memos, s.memos);
+      state.shop = merge(state.shop, s.shop);
+      state.history = Object.assign({}, s.history || {}, state.history);
+      (s.tags || []).forEach(t => { if (!state.tags.includes(t)) state.tags.push(t); });
+      save(); closeSheet(); render();
+    } catch (e) { closeSheet(); toastMsg('这个文件不是随手单的备份'); }
+  });
+  document.getElementById('menuBtn').onclick = () => {
+    const last = state.lastBackup ? fmtTime(state.lastBackup) : '还没备份过';
+    sheetBody.innerHTML = `
+      <button class="menu-item" id="mExport" type="button"><span class="ic">📤</span><span>导出备份<small>上次备份：${last}</small></span></button>
+      <button class="menu-item" id="mImport" type="button"><span class="ic">📥</span><span>导入备份<small>和现有内容合并，不会覆盖</small></span></button>
+      <button class="menu-item" id="mTags" type="button"><span class="ic">🏷️</span><span>管理常用标签<small>改名、删除、添加</small></span></button>`;
+    document.getElementById('mExport').onclick = () => { state.lastBackup = Date.now(); save(); exportBackup(); };
+    document.getElementById('mImport').onclick = () => importEl.click();
+    document.getElementById('mTags').onclick = manageTags;
+    openSheet('备份与设置');
+  };
 
   /* ---------- 通用 ---------- */
   function flash(id) {
@@ -616,6 +999,8 @@
     document.getElementById('memoView').hidden = tab !== 'memo';
     document.getElementById('shopForm').hidden = tab !== 'shop';
     document.getElementById('memoForm').hidden = tab !== 'memo';
+    document.getElementById('notesView').hidden = tab !== 'notes';
+    document.getElementById('newNoteBtn').hidden = tab !== 'notes';
   }
   document.querySelectorAll('.tab').forEach(b => b.onclick = () => setTab(b.dataset.tab));
 
@@ -628,7 +1013,8 @@
     renderDate();
     document.getElementById('shopCount').textContent = state.shop.filter(i => !i.done).length || '';
     document.getElementById('memoCount').textContent = state.memos.filter(m => !m.done).length || '';
-    renderShop(); renderMemo(); renderChips();
+    document.getElementById('notesCount').textContent = state.notes.length || '';
+    renderShop(); renderMemo(); renderChips(); renderNotes();
   }
 
   function applyTheme(t) {
