@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>随手单</title>
-<meta name="theme-color" content="#fbf7f0" id="themeColor">
+<meta name="theme-color" content="#f6f1e8" id="themeColor">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -14,204 +14,245 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
   :root {
-    --bg: #fbf7f0;
-    --surface: #ffffff;
-    --ink: #2b2620;
-    --muted: #7a7064;
-    --line: #e6dccb;
-    --block: #f3ece0;
-    --block2: #efe3cf;
-    --accent: #9e2a2b;
-    --accent-ink: #ffffff;
-    --done: #b4aa9c;
-    --shadow: 0 1px 2px rgba(43,38,32,.06), 0 4px 14px rgba(43,38,32,.05);
+    --paper: #f6f1e8;
+    --sheet: #fffdf9;
+    --ink: #1f1b16;
+    --ink2: #5d554b;
+    --muted: #978d80;
+    --rule: #e4dccf;
+    --wash: #efe6d6;      /* 淡色块 */
+    --wash2: #f3ece1;
+    --accent: #a3302a;    /* 深胭脂红 */
+    --accent-soft: #f4e2dc;
+    --on-accent: #fff;
     --serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
     --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
     --fs: clamp(18px, 14px + 0.9vw, 26px);
-    --radius: 14px;
+    --dock-h: 76px;
   }
   [data-theme="dark"] {
-    --bg: #1b1916;
-    --surface: #24211d;
-    --ink: #ede6da;
-    --muted: #a39886;
-    --line: #3a352e;
-    --block: #2a2622;
-    --block2: #322c25;
-    --accent: #e07a6c;
-    --accent-ink: #1b1916;
-    --done: #6f675c;
-    --shadow: none;
+    --paper: #171512;
+    --sheet: #201d19;
+    --ink: #eee7db;
+    --ink2: #c2b8a8;
+    --muted: #8a8174;
+    --rule: #332e28;
+    --wash: #27231e;
+    --wash2: #1d1a16;
+    --accent: #e5806f;
+    --accent-soft: #3a2420;
+    --on-accent: #171512;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html { -webkit-text-size-adjust: 100%; }
   body {
-    margin: 0; background: var(--bg); color: var(--ink);
+    margin: 0; background: var(--paper); color: var(--ink);
     font-family: var(--sans); font-size: var(--fs); line-height: 1.5;
     overflow-x: hidden;
-    padding-bottom: calc(40px + env(safe-area-inset-bottom));
   }
   button, input, textarea { font: inherit; color: inherit; }
   button { cursor: pointer; }
-  .wrap { max-width: 760px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+  [hidden] { display: none !important; }
+  .wrap { max-width: 720px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
 
-  /* 顶栏 */
+  /* ---------- 刊头 ---------- */
   header {
     position: sticky; top: 0; z-index: 20;
-    background: color-mix(in srgb, var(--bg) 92%, transparent);
-    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--line);
+    background: color-mix(in srgb, var(--paper) 90%, transparent);
+    -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px);
     padding-top: env(safe-area-inset-top);
   }
-  .bar { display: flex; align-items: center; gap: 12px; min-height: 56px; }
-  .brand { font-family: var(--serif); font-weight: 700; font-size: 1.15em; letter-spacing: .04em; margin-right: auto; display: flex; align-items: center; gap: 8px; }
-  .brand::before { content: ""; width: 4px; height: 1.05em; background: var(--accent); border-radius: 2px; }
-  .iconbtn {
-    min-width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line);
-    background: var(--surface); display: grid; place-items: center; padding: 0 10px;
-  }
-  .iconbtn svg { width: 20px; height: 20px; }
+  .mast { display: flex; align-items: flex-end; gap: 12px; padding-top: 14px; }
+  .date { margin-right: auto; }
+  .date .kicker { font-size: .62em; letter-spacing: .18em; color: var(--accent); font-weight: 700; text-transform: uppercase; }
+  .date .day { font-family: var(--serif); font-weight: 700; font-size: 1.35em; line-height: 1.2; letter-spacing: .02em; }
+  .date .day small { font-family: var(--sans); font-weight: 400; font-size: .5em; color: var(--muted); margin-left: .5em; letter-spacing: .05em; }
+  .ghost { width: 44px; height: 44px; border-radius: 50%; border: 0; background: transparent; color: var(--ink2); display: grid; place-items: center; }
+  .ghost:active { background: var(--wash); }
+  .ghost svg { width: 21px; height: 21px; }
 
-  .tabs { display: flex; gap: 6px; padding: 4px; background: var(--block); border-radius: 12px; margin-bottom: 10px; }
+  .tabs { display: flex; gap: 26px; margin-top: 6px; border-bottom: 1px solid var(--rule); }
   .tab {
-    flex: 1; min-height: 44px; border: 0; border-radius: 9px; background: transparent;
-    color: var(--muted); font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 6px;
+    position: relative; border: 0; background: none; padding: 0; min-height: 46px;
+    color: var(--muted); font-weight: 600; display: flex; align-items: center; gap: 7px;
   }
-  .tab[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
-  .badge { font-size: .72em; min-width: 1.6em; padding: 0 .45em; border-radius: 99px; background: var(--block2); color: var(--muted); line-height: 1.6; }
-  .tab[aria-selected="true"] .badge { background: var(--accent); color: var(--accent-ink); }
+  .tab .n { font-size: .7em; font-variant-numeric: tabular-nums; color: var(--muted); font-weight: 500; }
+  .tab[aria-selected="true"] { color: var(--ink); }
+  .tab[aria-selected="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2.5px; background: var(--accent); border-radius: 2px; }
+  .tab[aria-selected="true"] .n { color: var(--accent); }
 
-  /* 输入区 */
-  .composer { margin: 16px 0 8px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 6px; display: flex; gap: 6px; align-items: center; }
-  #memoForm { align-items: flex-end; }
-  .composer input, .composer textarea {
-    flex: 1; min-width: 0; border: 0; outline: none; background: transparent; padding: 10px 10px; min-height: 44px;
-  }
-  .composer textarea { resize: none; max-height: 40vh; line-height: 1.5; }
-  .addbtn { min-height: 44px; min-width: 64px; border: 0; border-radius: 10px; background: var(--accent); color: var(--accent-ink); font-weight: 700; padding: 0 14px; }
-  .hint { color: var(--muted); font-size: .78em; margin: 0 4px 14px; }
+  main { padding-bottom: calc(var(--dock-h) + 40px + env(safe-area-inset-bottom)); }
 
-  /* 常买 */
-  .section-h { display: flex; align-items: center; justify-content: space-between; margin: 22px 0 8px; }
-  .section-h h2 { font-family: var(--serif); font-size: .95em; margin: 0; letter-spacing: .05em; }
-  .textbtn { border: 0; background: none; color: var(--accent); min-height: 44px; padding: 0 6px; font-size: .85em; }
-  .chips-box { background: var(--block); border-radius: var(--radius); padding: 10px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  /* ---------- 常买 ---------- */
+  .quick { margin: 18px 0 6px; background: var(--wash); border-radius: 16px; padding: 12px 0 12px 14px; }
+  .quick-h { display: flex; align-items: center; justify-content: space-between; padding-right: 6px; }
+  .label-sm { font-size: .68em; letter-spacing: .16em; color: var(--ink2); font-weight: 700; }
+  .linkbtn { border: 0; background: none; color: var(--accent); font-size: .78em; min-height: 44px; min-width: 44px; padding: 0 8px; }
+  .chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px 14px 2px 0; -webkit-overflow-scrolling: touch; }
+  .chips::-webkit-scrollbar { display: none; }
+  .quick.editing .chips { flex-wrap: wrap; overflow: visible; }
   .chip {
-    min-height: 44px; padding: 0 14px; border-radius: 99px; border: 1px solid var(--line);
-    background: var(--surface); display: inline-flex; align-items: center; gap: 6px; font-size: .9em;
+    flex: none; min-height: 44px; padding: 0 16px; border-radius: 99px; border: 0;
+    background: var(--sheet); display: inline-flex; align-items: center; gap: 6px; font-size: .88em;
+    box-shadow: 0 1px 0 rgba(0,0,0,.04);
   }
+  .chip .plus { color: var(--accent); font-weight: 600; margin-left: -4px; }
   .chip .x { display: none; color: var(--accent); font-weight: 700; }
-  .editing .chip .x { display: inline; }
-  .editing .chip { border-style: dashed; }
-  .empty-note { color: var(--muted); font-size: .85em; padding: 6px 4px; }
+  .quick.editing .chip .plus { display: none; }
+  .quick.editing .chip .x { display: inline; }
+  .quick.editing .chip { background: transparent; box-shadow: inset 0 0 0 1px var(--rule); }
+  .quick-empty { color: var(--muted); font-size: .8em; padding: 4px 0 2px; }
 
-  /* 清单 */
-  .group { margin-top: 18px; }
-  .group-h { display: flex; align-items: center; gap: 8px; font-size: .8em; color: var(--muted); margin: 0 4px 6px; letter-spacing: .05em; }
-  .dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
-  .list { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-  .item { display: flex; align-items: center; gap: 4px; border-top: 1px solid var(--line); min-height: 56px; }
-  .item:first-child { border-top: 0; }
-  .check { flex: none; width: 52px; height: 56px; border: 0; background: none; display: grid; place-items: center; }
-  .check i { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--done); display: grid; place-items: center; transition: .15s; }
-  .item.done .check i { background: var(--accent); border-color: var(--accent); }
-  .item.done .check i::after { content: ""; width: 7px; height: 12px; border: solid var(--accent-ink); border-width: 0 2.5px 2.5px 0; transform: translateY(-1px) rotate(45deg); }
-  .label { flex: 1; min-width: 0; padding: 10px 0; word-break: break-word; white-space: pre-wrap; }
-  .item.done .label { color: var(--done); text-decoration: line-through; }
-  .item.flash { animation: flash .9s; }
-  @keyframes flash { 0%,100% { background: transparent; } 30% { background: var(--block2); } }
-  .more { flex: none; width: 48px; height: 56px; border: 0; background: none; color: var(--muted); font-size: 1.2em; letter-spacing: 1px; }
-  .pin { color: var(--accent); font-size: .75em; margin-right: 6px; vertical-align: 1px; }
-  .meta { display: block; font-size: .72em; color: var(--muted); margin-top: 2px; text-decoration: none; }
+  /* ---------- 列表 ---------- */
+  .group { margin-top: 26px; }
+  .group-h { display: flex; align-items: baseline; gap: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--ink); }
+  .group-h .name { font-family: var(--serif); font-weight: 700; font-size: .92em; letter-spacing: .06em; }
+  .group-h .cnt { font-size: .7em; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .group-h .sw { width: 8px; height: 8px; border-radius: 2px; align-self: center; }
+  .list { list-style: none; margin: 0; padding: 0; }
+  .item { display: flex; align-items: flex-start; border-bottom: 1px solid var(--rule); min-height: 58px; }
+  .check { flex: none; width: 46px; min-height: 58px; border: 0; background: none; display: flex; align-items: flex-start; justify-content: flex-start; padding: calc(15px + (1.5em - 24px) / 2) 0 0; }
+  .box { width: 24px; height: 24px; border-radius: 7px; border: 1.6px solid var(--muted); display: grid; place-items: center; transition: background .15s, border-color .15s; }
+  .item.done .box { background: var(--accent); border-color: var(--accent); }
+  .item.done .box::after { content: ""; width: 6px; height: 11px; border: solid var(--on-accent); border-width: 0 2.2px 2.2px 0; transform: translateY(-1px) rotate(45deg); }
+  .body { flex: 1; min-width: 0; padding: 15px 0 14px; word-break: break-word; white-space: pre-wrap; }
+  .item.done .body .t { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--muted); }
+  .meta { display: block; font-size: .68em; color: var(--muted); margin-top: 3px; letter-spacing: .02em; }
+  .tag { display: inline-block; font-size: .62em; font-weight: 700; letter-spacing: .1em; color: var(--accent); background: var(--accent-soft); border-radius: 4px; padding: 1px 6px; margin-right: 8px; vertical-align: .18em; }
+  .more { flex: none; width: 44px; min-height: 58px; border: 0; background: none; color: var(--muted); display: flex; justify-content: center; align-items: flex-start; padding: calc(15px + (1.5em - 18px) / 2) 0 0; }
+  .more svg { width: 18px; height: 18px; }
+  .item.flash { animation: flash 1s; }
+  @keyframes flash { 0%,100% { background: transparent; } 25% { background: var(--accent-soft); } }
 
-  .done-h { display: flex; align-items: center; justify-content: space-between; margin: 22px 4px 6px; font-size: .8em; color: var(--muted); }
-  .empty { text-align: center; color: var(--muted); padding: 40px 10px 10px; }
-  .empty b { display: block; font-family: var(--serif); color: var(--ink); font-size: 1.05em; margin-bottom: 4px; }
+  .done-toggle { margin-top: 30px; display: flex; align-items: center; justify-content: space-between; }
+  .fold { border: 0; background: none; padding: 0; min-height: 44px; display: flex; align-items: center; gap: 8px; color: var(--ink2); font-size: .82em; }
+  .fold svg { width: 14px; height: 14px; transition: transform .2s; }
+  .fold[aria-expanded="true"] svg { transform: rotate(90deg); }
+  .done-list .item { border-bottom-style: dashed; }
 
-  /* 底部弹层 */
-  .sheet-bg { position: fixed; inset: 0; background: rgba(0,0,0,.35); z-index: 40; opacity: 0; pointer-events: none; transition: .2s; }
-  .sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 41; background: var(--surface); border-radius: 18px 18px 0 0;
-    padding: 18px max(18px, env(safe-area-inset-left)) calc(18px + env(safe-area-inset-bottom)); transform: translateY(105%); transition: .22s ease; max-width: 760px; margin: 0 auto; }
+  .empty { text-align: center; color: var(--muted); padding: 44px 20px 8px; font-size: .9em; }
+  .empty svg { width: 92px; height: 92px; display: block; margin: 0 auto 14px; }
+  .empty b { display: block; font-family: var(--serif); color: var(--ink); font-size: 1.1em; margin-bottom: 4px; letter-spacing: .04em; }
+
+  .foot { color: var(--muted); font-size: .68em; text-align: center; margin-top: 44px; line-height: 1.8; letter-spacing: .03em; }
+
+  /* ---------- 底部输入栏 ---------- */
+  .dock {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+    padding: 10px 0 calc(10px + env(safe-area-inset-bottom));
+    background: linear-gradient(to top, var(--paper) 62%, color-mix(in srgb, var(--paper) 0%, transparent));
+  }
+  .composer {
+    display: flex; align-items: flex-end; gap: 8px;
+    background: var(--sheet); border-radius: 26px; padding: 6px 6px 6px 18px;
+    box-shadow: 0 0 0 1px var(--rule), 0 8px 24px rgba(31,27,22,.08);
+  }
+  [data-theme="dark"] .composer { box-shadow: 0 0 0 1px var(--rule); }
+  .composer input, .composer textarea {
+    flex: 1; min-width: 0; border: 0; outline: none; background: transparent;
+    padding: 9px 0; min-height: 44px; line-height: 1.45;
+  }
+  .composer textarea { resize: none; max-height: 30vh; display: block; }
+  .composer ::placeholder { color: var(--muted); }
+  .send { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; }
+  .send svg { width: 20px; height: 20px; }
+  .send:active { transform: scale(.94); }
+
+  /* ---------- 编辑弹层 ---------- */
+  .sheet-bg { position: fixed; inset: 0; background: rgba(20,16,12,.38); z-index: 40; opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 41; background: var(--sheet); border-radius: 22px 22px 0 0;
+    padding: 10px max(20px, env(safe-area-inset-left)) calc(20px + env(safe-area-inset-bottom)); transform: translateY(105%); transition: transform .24s cubic-bezier(.2,.8,.2,1);
+    max-width: 720px; margin: 0 auto; }
+  .grab { width: 38px; height: 5px; border-radius: 3px; background: var(--rule); margin: 0 auto 14px; }
   .open .sheet-bg { opacity: 1; pointer-events: auto; }
   .open .sheet { transform: none; }
-  .sheet h3 { font-family: var(--serif); margin: 0 0 12px; font-size: 1em; }
-  .field { width: 100%; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); padding: 10px 12px; min-height: 48px; outline: none; }
-  textarea.field { resize: vertical; min-height: 110px; }
+  .sheet h3 { font-family: var(--serif); margin: 0 0 14px; font-size: 1em; letter-spacing: .04em; }
+  .field { width: 100%; border: 1px solid var(--rule); border-radius: 12px; background: var(--paper); padding: 11px 14px; min-height: 50px; outline: none; }
+  textarea.field { resize: vertical; min-height: 120px; }
   .field:focus { border-color: var(--accent); }
-  .cats { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
-  .cat-opt { min-height: 44px; padding: 0 12px; border-radius: 99px; border: 1px solid var(--line); background: var(--bg); display: inline-flex; align-items: center; gap: 6px; font-size: .85em; }
-  .cat-opt[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
-  .row { display: flex; gap: 10px; margin-top: 14px; }
-  .btn { flex: 1; min-height: 48px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); font-weight: 600; }
-  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-  .btn.danger { color: var(--accent); }
-  .toggle { display: flex; align-items: center; justify-content: space-between; min-height: 48px; margin-top: 10px; font-size: .9em; }
-  .toggle input { width: 24px; height: 24px; accent-color: var(--accent); }
+  .cats { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 4px; }
+  .cat-opt { min-height: 44px; padding: 0 14px; border-radius: 99px; border: 1px solid var(--rule); background: var(--paper); display: inline-flex; align-items: center; gap: 7px; font-size: .84em; }
+  .cat-opt .sw { width: 8px; height: 8px; border-radius: 2px; }
+  .cat-opt[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .row { display: flex; gap: 10px; margin-top: 18px; }
+  .btn { flex: 1; min-height: 50px; border-radius: 14px; border: 0; background: var(--wash); font-weight: 600; }
+  .btn.primary { background: var(--accent); color: var(--on-accent); }
+  .btn.danger { color: var(--accent); flex: 0 0 34%; }
+  .switch { display: flex; align-items: center; justify-content: space-between; min-height: 54px; margin-top: 8px; font-size: .9em; border-bottom: 1px solid var(--rule); }
+  .switch input { appearance: none; -webkit-appearance: none; width: 50px; height: 30px; border-radius: 99px; background: var(--rule); position: relative; transition: .2s; margin: 0; cursor: pointer; }
+  .switch input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.2); transition: .2s; }
+  .switch input:checked { background: var(--accent); }
+  .switch input:checked::after { left: 23px; }
+  .switch small { display: block; font-size: .75em; color: var(--muted); }
 
-  /* 撤销提示 */
-  .toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translate(-50%, 140%);
-    z-index: 50; background: var(--ink); color: var(--bg); border-radius: 12px; padding: 4px 4px 4px 16px; display: flex; align-items: center; gap: 10px;
-    font-size: .85em; transition: .2s; max-width: calc(100vw - 32px); opacity: 0; white-space: nowrap; width: max-content; }
-  .toast.show { transform: translate(-50%, 0); opacity: 1; }
-  .toast button { min-height: 44px; border: 0; background: none; color: var(--accent); font-weight: 700; padding: 0 12px; }
-  [data-theme="dark"] .toast button { color: #9e2a2b; }
-
-  .foot { color: var(--muted); font-size: .72em; text-align: center; margin-top: 36px; line-height: 1.7; }
-  [hidden] { display: none !important; }
+  /* ---------- 撤销提示 ---------- */
+  .toast { position: fixed; left: 50%; bottom: calc(var(--dock-h) + 18px + env(safe-area-inset-bottom)); transform: translate(-50%, 20px);
+    z-index: 35; background: var(--ink); color: var(--paper); border-radius: 99px; padding: 0 6px 0 18px; display: flex; align-items: center; gap: 6px;
+    font-size: .8em; transition: .2s; opacity: 0; pointer-events: none; white-space: nowrap; max-width: calc(100vw - 32px); }
+  .toast.show { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+  .toast button { min-height: 44px; border: 0; background: none; color: #f0a596; font-weight: 700; padding: 0 12px; }
+  [data-theme="dark"] .toast button { color: var(--accent); filter: brightness(.7); }
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
-    <div class="bar">
-      <div class="brand">随手单</div>
-      <button class="iconbtn" id="themeBtn" aria-label="切换深色模式">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <div class="mast">
+      <div class="date">
+        <div class="kicker">随手单</div>
+        <div class="day" id="today"></div>
+      </div>
+      <button class="ghost" id="themeBtn" aria-label="切换深色模式">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7z"/></svg>
       </button>
     </div>
-    <div class="tabs" role="tablist">
-      <button class="tab" role="tab" data-tab="shop" aria-selected="true">购物 <span class="badge" id="shopCount">0</span></button>
-      <button class="tab" role="tab" data-tab="memo" aria-selected="false">备忘 <span class="badge" id="memoCount">0</span></button>
-    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab" role="tab" data-tab="shop" aria-selected="true">购物 <span class="n" id="shopCount">0</span></button>
+      <button class="tab" role="tab" data-tab="memo" aria-selected="false">备忘 <span class="n" id="memoCount">0</span></button>
+    </nav>
   </div>
 </header>
 
 <main class="wrap">
-  <!-- 购物 -->
   <section id="shopView">
-    <form class="composer" id="shopForm" autocomplete="off">
-      <input id="shopInput" type="text" placeholder="牛奶 鸡蛋 纸巾…" enterkeyhint="done" aria-label="要买的东西">
-      <button class="addbtn" type="submit">加入</button>
-    </form>
-    <p class="hint">一次打多样，用空格或逗号隔开，会自动拆开分类</p>
-
-    <div class="section-h">
-      <h2>常买</h2>
-      <button class="textbtn" id="chipEditBtn" type="button">整理</button>
+    <div class="quick" id="quick">
+      <div class="quick-h">
+        <span class="label-sm">常买 · 点一下加回清单</span>
+        <button class="linkbtn" id="chipEditBtn" type="button">整理</button>
+      </div>
+      <div class="chips" id="chips"></div>
     </div>
-    <div class="chips-box" id="chipsBox"><div class="chips" id="chips"></div></div>
-
     <div id="shopList"></div>
+    <p class="foot">一次可以打多样，用空格或逗号隔开<br>已买的 6 小时后自动清掉 · 数据只存在这台设备上</p>
   </section>
 
-  <!-- 备忘 -->
   <section id="memoView" hidden>
-    <form class="composer" id="memoForm" autocomplete="off">
-      <textarea id="memoInput" rows="1" placeholder="想到什么，记一笔…" aria-label="备忘内容"></textarea>
-      <button class="addbtn" type="submit">记下</button>
-    </form>
-    <p class="hint">完成的 24 小时后自动清掉，“保留”的除外</p>
     <div id="memoList"></div>
+    <p class="foot">完成的 24 小时后自动清掉，开了“保留”的除外<br>数据只存在这台设备上</p>
   </section>
-
-  <p class="foot">数据只存在这台设备上，不会上传。<br>已买的东西 6 小时后自动从清单清掉，并记进“常买”。</p>
 </main>
 
-<!-- 编辑弹层 -->
+<div class="dock">
+  <div class="wrap">
+    <form class="composer" id="shopForm" autocomplete="off">
+      <input id="shopInput" type="text" placeholder="要买什么？牛奶 鸡蛋 纸巾…" enterkeyhint="done" aria-label="要买的东西">
+      <button class="send" type="submit" aria-label="加入清单">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </form>
+    <form class="composer" id="memoForm" autocomplete="off" hidden>
+      <textarea id="memoInput" rows="1" placeholder="想到什么，记一笔…" aria-label="备忘内容"></textarea>
+      <button class="send" type="submit" aria-label="记下">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+      </button>
+    </form>
+  </div>
+</div>
+
 <div id="sheetWrap">
   <div class="sheet-bg" id="sheetBg"></div>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="grab"></div>
     <h3 id="sheetTitle">编辑</h3>
     <div id="sheetBody"></div>
   </div>
@@ -223,21 +264,30 @@
 (() => {
   'use strict';
   const KEY = 'pocketlist.v1';
-  const SHOP_CLEAN_MS = 6 * 3600e3;   // 已买 6 小时后清掉
-  const MEMO_CLEAN_MS = 24 * 3600e3;  // 完成的备忘 24 小时后清掉
+  const SHOP_CLEAN_MS = 6 * 3600e3;
+  const MEMO_CLEAN_MS = 24 * 3600e3;
+  const MORE_SVG = '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>';
+  const ARROW_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';
+  const BAG_SVG = `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 36h56l-5 50H27z" fill="var(--wash)"/>
+      <path d="M38 36v-7a12 12 0 0 1 24 0v7"/>
+      <path d="M44 58l5 5 9-10" stroke="var(--accent)"/></svg>`;
+  const NOTE_SVG = `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="24" y="16" width="52" height="68" rx="6" fill="var(--wash)"/>
+      <path d="M34 34h32M34 46h32M34 58h18"/>
+      <path d="M62 66l14-14 6 6-14 14h-6z" stroke="var(--accent)"/></svg>`;
 
   /* ---------- 分类 ---------- */
   const CATS = [
-    { id: 'veg',   name: '蔬果',     color: '#6b8f3e', words: '菜 瓜 果 葱 姜 蒜 椒 茄 番茄 西红柿 土豆 萝卜 白菜 菠菜 生菜 西兰花 菇 蘑菇 豆芽 玉米 苹果 香蕉 橙 橘 柠檬 梨 桃 葡萄 莓 芒果 西瓜 哈密瓜 榴莲 牛油果 猕猴桃 奇异果 洋葱 芹菜 南瓜 山药 芋头 莲藕 秋葵 芦笋 香菜 薄荷 罗勒 水果 蔬菜' },
-    { id: 'meat',  name: '肉蛋奶',   color: '#9e2a2b', words: '肉 猪 牛 羊 鸡 鸭 鹅 鱼 虾 蟹 贝 蚝 鱿 三文鱼 排骨 五花 里脊 翅 腿 培根 火腿 香肠 肠 蛋 奶 酸奶 芝士 奶酪 黄油 奶油 豆腐 豆浆 海鲜' },
-    { id: 'staple',name: '米面干货', color: '#b07d2b', words: '米 面 粉 面包 吐司 馒头 饺子 包子 意面 面条 粉丝 米粉 燕麦 麦片 谷物 油 盐 糖 酱 醋 酱油 生抽 老抽 蚝油 料酒 味精 鸡精 胡椒 花椒 八角 咖喱 番茄酱 沙拉酱 调料 豆 红枣 枸杞 木耳 香菇 紫菜 海带 罐头' },
-    { id: 'drink', name: '饮品零食', color: '#8a5a83', words: '水 茶 咖啡 豆 可乐 雪碧 汽水 果汁 啤酒 酒 红酒 饮料 苏打 气泡水 奶茶 零食 饼干 薯片 巧克力 糖果 坚果 瓜子 果干 蛋糕 雪糕 冰淇淋 布丁 果冻 冰' },
-    { id: 'home',  name: '日用清洁', color: '#4f6d7a', words: '纸 纸巾 卫生纸 厨房纸 湿巾 洗洁精 洗衣 洗衣液 洗衣粉 柔顺剂 消毒 漂白 清洁 抹布 海绵 垃圾袋 保鲜膜 保鲜袋 锡纸 电池 灯泡 拖把 刷 洗碗 衣架 收纳 胶带 雨伞' },
-    { id: 'care',  name: '个护',     color: '#c0703f', words: '牙膏 牙刷 牙线 漱口 洗发 洗发水 护发 沐浴 沐浴露 香皂 肥皂 洗手液 洗面奶 面霜 乳液 精华 防晒 面膜 化妆 卸妆 棉签 化妆棉 卫生巾 护垫 剃须 隐形 眼药水 创可贴 药' },
-    { id: 'other', name: '其他',     color: '#8c8273', words: '' }
+    { id: 'veg',   name: '蔬果',     color: '#6f8a3c', words: '菜 瓜 果 葱 姜 蒜 椒 茄 番茄 西红柿 土豆 萝卜 白菜 菠菜 生菜 西兰花 菇 蘑菇 豆芽 玉米 苹果 香蕉 橙 橘 柠檬 梨 桃 葡萄 莓 芒果 西瓜 哈密瓜 榴莲 牛油果 猕猴桃 奇异果 洋葱 芹菜 南瓜 山药 芋头 莲藕 秋葵 芦笋 香菜 薄荷 罗勒 水果 蔬菜' },
+    { id: 'meat',  name: '肉蛋奶',   color: '#a3302a', words: '肉 猪 牛 羊 鸡 鸭 鹅 鱼 虾 蟹 贝 蚝 鱿 三文鱼 排骨 五花 里脊 翅 腿 培根 火腿 香肠 肠 蛋 奶 酸奶 芝士 奶酪 黄油 奶油 豆腐 豆浆 海鲜' },
+    { id: 'staple',name: '米面干货', color: '#b5832e', words: '米 面 粉 面包 吐司 馒头 饺子 包子 意面 面条 粉丝 米粉 燕麦 麦片 谷物 油 盐 糖 酱 醋 酱油 生抽 老抽 蚝油 料酒 味精 鸡精 胡椒 花椒 八角 咖喱 番茄酱 沙拉酱 调料 豆 红枣 枸杞 木耳 香菇 紫菜 海带 罐头' },
+    { id: 'drink', name: '饮品零食', color: '#86577f', words: '水 茶 咖啡 可乐 雪碧 汽水 果汁 啤酒 酒 红酒 饮料 苏打 气泡水 奶茶 零食 饼干 薯片 巧克力 糖果 坚果 瓜子 果干 蛋糕 雪糕 冰淇淋 布丁 果冻 冰' },
+    { id: 'home',  name: '日用清洁', color: '#4d6b78', words: '纸 纸巾 卫生纸 厨房纸 湿巾 洗洁精 洗衣 洗衣液 洗衣粉 柔顺剂 消毒 漂白 清洁 抹布 海绵 垃圾袋 保鲜膜 保鲜袋 锡纸 电池 灯泡 拖把 刷 洗碗 衣架 收纳 胶带 雨伞' },
+    { id: 'care',  name: '个护',     color: '#c4733f', words: '牙膏 牙刷 牙线 漱口 洗发 洗发水 护发 沐浴 沐浴露 香皂 肥皂 洗手液 洗面奶 面霜 乳液 精华 防晒 面膜 化妆 卸妆 棉签 化妆棉 卫生巾 护垫 剃须 隐形 眼药水 创可贴 药' },
+    { id: 'other', name: '其他',     color: '#8f8577', words: '' }
   ];
   const CAT_BY_ID = Object.fromEntries(CATS.map(c => [c.id, c]));
-  // 先按长词匹配，避免“豆浆”被“豆”抢走
   const WORDS = CATS.flatMap(c => c.words.split(/\s+/).filter(Boolean).map(w => [w, c.id])).sort((a, b) => b[0].length - a[0].length);
   function guessCat(name) {
     const h = state.history[norm(name)];
@@ -249,6 +299,7 @@
   /* ---------- 存储 ---------- */
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
   const norm = s => s.trim().toLowerCase();
+  const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   let state;
   function load() {
     try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { state = {}; }
@@ -256,10 +307,9 @@
     state.memos = state.memos || [];
     state.history = state.history || {};
     state.tab = state.tab || 'shop';
+    state.open = state.open || {};
   }
-  function save() {
-    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
-  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
   function cleanup() {
     const now = Date.now();
     const before = state.shop.length + state.memos.length;
@@ -289,24 +339,21 @@
   function splitItems(text) {
     const t = text.trim();
     if (!t) return [];
-    // 有逗号/顿号/分号/换行就按它们拆（这样“无香 洗衣液”可以保留空格）；否则按空格拆
     const parts = /[,，、;；\n]/.test(t) ? t.split(/[,，、;；\n]+/) : t.split(/\s+/);
     return parts.map(s => s.trim()).filter(Boolean);
   }
   function addShop(names) {
-    let added = 0, lastId = null;
+    let lastId = null;
     for (const name of names) {
       const exist = state.shop.find(i => !i.done && norm(i.name) === norm(name));
       if (exist) { lastId = exist.id; continue; }
-      // 如果在“已买”里，直接恢复成待买
       const old = state.shop.find(i => i.done && norm(i.name) === norm(name));
-      if (old) { old.done = false; old.doneAt = null; lastId = old.id; added++; continue; }
+      if (old) { old.done = false; old.doneAt = null; recordHistory(old, -1); lastId = old.id; continue; }
       const item = { id: uid(), name, cat: guessCat(name), done: false, doneAt: null, addedAt: Date.now() };
-      state.shop.push(item); lastId = item.id; added++;
+      state.shop.push(item); lastId = item.id;
     }
     save(); render();
     if (lastId) flash(lastId);
-    return added;
   }
   function recordHistory(item, delta) {
     const k = norm(item.name);
@@ -324,7 +371,6 @@
     recordHistory(i, i.done ? 1 : -1);
     save(); render();
   }
-
   document.getElementById('shopForm').addEventListener('submit', e => {
     e.preventDefault();
     const inp = document.getElementById('shopInput');
@@ -332,44 +378,54 @@
     if (!names.length) return;
     addShop(names);
     inp.value = '';
-    inp.focus();
   });
 
   /* 常买 */
   let chipEditing = false;
-  document.getElementById('chipEditBtn').onclick = () => {
-    chipEditing = !chipEditing;
-    renderChips();
-  };
+  document.getElementById('chipEditBtn').onclick = () => { chipEditing = !chipEditing; renderChips(); };
   function renderChips() {
-    const box = document.getElementById('chipsBox');
+    const box = document.getElementById('quick');
     const wrap = document.getElementById('chips');
     box.classList.toggle('editing', chipEditing);
     document.getElementById('chipEditBtn').textContent = chipEditing ? '完成' : '整理';
     const active = new Set(state.shop.filter(i => !i.done).map(i => norm(i.name)));
-    const list = Object.entries(state.history)
-      .filter(([k, h]) => h.count > 0 && (chipEditing || !active.has(k)))
+    const all = Object.entries(state.history).filter(([, h]) => h.count > 0);
+    document.getElementById('chipEditBtn').hidden = !all.length;
+    const list = all
+      .filter(([k]) => chipEditing || !active.has(k))
       .sort((a, b) => b[1].count - a[1].count || b[1].last - a[1].last)
       .slice(0, chipEditing ? 200 : 30);
     wrap.innerHTML = '';
     if (!list.length) {
-      wrap.innerHTML = '<div class="empty-note">买过的东西会出现在这里，下次点一下就能加回清单</div>';
+      wrap.innerHTML = `<div class="quick-empty">${all.length ? '常买的都已经在清单里了' : '买过的东西会出现在这里'}</div>`;
       return;
     }
     for (const [k, h] of list) {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'chip';
-      b.innerHTML = `<span class="dot" style="background:${CAT_BY_ID[h.cat]?.color || '#8c8273'}"></span><span></span><span class="x">×</span>`;
-      b.children[1].textContent = h.name;
+      b.innerHTML = `<span class="plus">+</span><span>${esc(h.name)}</span><span class="x">×</span>`;
       b.onclick = () => {
-        if (chipEditing) {
-          snapshot(`已从常买移除“${h.name}”`);
-          delete state.history[k]; save(); renderChips();
-        } else {
-          addShop([h.name]);
-        }
+        if (chipEditing) { snapshot(`已从常买移除“${h.name}”`); delete state.history[k]; save(); renderChips(); }
+        else addShop([h.name]);
       };
       wrap.appendChild(b);
+    }
+  }
+
+  function doneSection(el, key, label, items, rowFn, clearFn) {
+    if (!items.length) return;
+    const open = !!state.open[key];
+    const bar = document.createElement('div');
+    bar.className = 'done-toggle';
+    bar.innerHTML = `<button class="fold" type="button" aria-expanded="${open}">${ARROW_SVG}<span>${label} · ${items.length}</span></button>
+                     <button class="linkbtn" type="button">现在清掉</button>`;
+    bar.children[0].onclick = () => { state.open[key] = !open; save(); render(); };
+    bar.children[1].onclick = clearFn;
+    el.appendChild(bar);
+    if (open) {
+      const ul = document.createElement('ul'); ul.className = 'list done-list';
+      items.forEach(i => ul.appendChild(rowFn(i)));
+      el.appendChild(ul);
     }
   }
 
@@ -378,47 +434,38 @@
     el.innerHTML = '';
     const todo = state.shop.filter(i => !i.done);
     const done = state.shop.filter(i => i.done).sort((a, b) => b.doneAt - a.doneAt);
-    if (!todo.length && !done.length) {
-      el.innerHTML = '<div class="empty"><b>清单是空的</b>想到要买什么，在上面打一下就好</div>';
-      return;
+    if (!todo.length) {
+      el.innerHTML = done.length
+        ? `<div class="empty">${BAG_SVG}<b>都买齐了</b>已买的会在 6 小时后自动清掉</div>`
+        : `<div class="empty">${BAG_SVG}<b>清单是空的</b>想到要买什么，在下面打一下就好</div>`;
     }
     for (const c of CATS) {
       const items = todo.filter(i => i.cat === c.id).sort((a, b) => a.addedAt - b.addedAt);
       if (!items.length) continue;
       const g = document.createElement('div');
       g.className = 'group';
-      g.innerHTML = `<div class="group-h"><span class="dot" style="background:${c.color}"></span>${c.name} · ${items.length}</div>`;
+      g.innerHTML = `<div class="group-h"><span class="sw" style="background:${c.color}"></span><span class="name">${c.name}</span><span class="cnt">${items.length}</span></div>`;
       const ul = document.createElement('ul'); ul.className = 'list';
       items.forEach(i => ul.appendChild(shopRow(i)));
       g.appendChild(ul); el.appendChild(g);
     }
-    if (!todo.length) {
-      el.insertAdjacentHTML('beforeend', '<div class="empty"><b>都买齐了</b>已买的会在 6 小时后自动清掉</div>');
-    }
-    if (done.length) {
-      const h = document.createElement('div');
-      h.className = 'done-h';
-      h.innerHTML = `<span>已买 · ${done.length}</span>`;
-      const clr = document.createElement('button');
-      clr.className = 'textbtn'; clr.type = 'button'; clr.textContent = '现在清掉';
-      clr.onclick = () => { snapshot('已清掉已买的东西'); state.shop = state.shop.filter(i => !i.done); save(); render(); };
-      h.appendChild(clr); el.appendChild(h);
-      const ul = document.createElement('ul'); ul.className = 'list';
-      done.forEach(i => ul.appendChild(shopRow(i)));
-      el.appendChild(ul);
-    }
+    doneSection(el, 'shop', '已买', done, shopRow, () => {
+      snapshot('已清掉已买的东西'); state.shop = state.shop.filter(i => !i.done); save(); render();
+    });
   }
-  function shopRow(i) {
+  function row(id, done, inner, onCheck, onMore, onBody) {
     const li = document.createElement('li');
-    li.className = 'item' + (i.done ? ' done' : '');
-    li.dataset.id = i.id;
-    li.innerHTML = `<button class="check" type="button" aria-label="${i.done ? '标为未买' : '标为已买'}"><i></i></button><span class="label"></span><button class="more" type="button" aria-label="编辑">···</button>`;
-    li.querySelector('.label').textContent = i.name;
-    li.querySelector('.check').onclick = () => toggleShop(i.id);
-    li.querySelector('.label').onclick = () => toggleShop(i.id);
-    li.querySelector('.more').onclick = () => editShop(i.id);
+    li.className = 'item' + (done ? ' done' : '');
+    li.dataset.id = id;
+    li.innerHTML = `<button class="check" type="button" aria-label="${done ? '取消勾选' : '勾选'}"><span class="box"></span></button>
+                    <div class="body">${inner}</div>
+                    <button class="more" type="button" aria-label="编辑">${MORE_SVG}</button>`;
+    li.querySelector('.check').onclick = onCheck;
+    li.querySelector('.body').onclick = onBody;
+    li.querySelector('.more').onclick = onMore;
     return li;
   }
+  const shopRow = i => row(i.id, i.done, `<span class="t">${esc(i.name)}</span>`, () => toggleShop(i.id), () => editShop(i.id), () => toggleShop(i.id));
 
   /* ---------- 备忘 ---------- */
   const memoInput = document.getElementById('memoInput');
@@ -436,7 +483,6 @@
     addMemo(memoInput.value);
     memoInput.value = ''; autoGrow();
   });
-  // 电脑上 Ctrl/⌘ + Enter 直接记下
   memoInput.addEventListener('keydown', e => {
     if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); document.getElementById('memoForm').requestSubmit(); }
   });
@@ -459,51 +505,26 @@
     el.innerHTML = '';
     const todo = state.memos.filter(m => !m.done).sort((a, b) => (b.pinned - a.pinned) || (b.addedAt - a.addedAt));
     const done = state.memos.filter(m => m.done).sort((a, b) => b.doneAt - a.doneAt);
-    if (!todo.length && !done.length) {
-      el.innerHTML = '<div class="empty"><b>没有备忘</b>想到什么，先记下来再说</div>';
-      return;
-    }
-    if (todo.length) {
-      const ul = document.createElement('ul'); ul.className = 'list'; ul.style.marginTop = '18px';
+    if (!todo.length) {
+      el.innerHTML = `<div class="empty">${NOTE_SVG}<b>${done.length ? '都处理完了' : '没有备忘'}</b>想到什么，先记下来再说</div>`;
+    } else {
+      const ul = document.createElement('ul'); ul.className = 'list'; ul.style.marginTop = '12px';
       todo.forEach(m => ul.appendChild(memoRow(m)));
       el.appendChild(ul);
     }
-    if (done.length) {
-      const h = document.createElement('div');
-      h.className = 'done-h';
-      h.innerHTML = `<span>已完成 · ${done.length}</span>`;
-      const clr = document.createElement('button');
-      clr.className = 'textbtn'; clr.type = 'button'; clr.textContent = '现在清掉';
-      clr.onclick = () => { snapshot('已清掉完成的备忘'); state.memos = state.memos.filter(m => !m.done || m.pinned); save(); render(); };
-      h.appendChild(clr); el.appendChild(h);
-      const ul = document.createElement('ul'); ul.className = 'list';
-      done.forEach(m => ul.appendChild(memoRow(m)));
-      el.appendChild(ul);
-    }
+    doneSection(el, 'memo', '已完成', done, memoRow, () => {
+      snapshot('已清掉完成的备忘'); state.memos = state.memos.filter(m => !m.done || m.pinned); save(); render();
+    });
   }
-  function memoRow(m) {
-    const li = document.createElement('li');
-    li.className = 'item' + (m.done ? ' done' : '');
-    li.dataset.id = m.id;
-    li.innerHTML = `<button class="check" type="button" aria-label="${m.done ? '标为未完成' : '标为完成'}"><i></i></button><span class="label"></span><button class="more" type="button" aria-label="编辑">···</button>`;
-    const lab = li.querySelector('.label');
-    if (m.pinned) lab.insertAdjacentHTML('beforeend', '<span class="pin">保留</span>');
-    lab.appendChild(document.createTextNode(m.text));
-    lab.insertAdjacentHTML('beforeend', `<span class="meta">${fmtTime(m.addedAt)}</span>`);
-    li.querySelector('.check').onclick = () => toggleMemo(m.id);
-    lab.onclick = () => editMemo(m.id);
-    li.querySelector('.more').onclick = () => editMemo(m.id);
-    return li;
-  }
+  const memoRow = m => row(m.id, m.done,
+    `<span class="t">${m.pinned ? '<span class="tag">保留</span>' : ''}${esc(m.text)}</span><span class="meta">${fmtTime(m.addedAt)}</span>`,
+    () => toggleMemo(m.id), () => editMemo(m.id), () => editMemo(m.id));
 
   /* ---------- 编辑弹层 ---------- */
   const sheetWrap = document.getElementById('sheetWrap');
   const sheetBody = document.getElementById('sheetBody');
-  function openSheet(title) {
-    document.getElementById('sheetTitle').textContent = title;
-    sheetWrap.classList.add('open');
-  }
-  function closeSheet() { sheetWrap.classList.remove('open'); }
+  function openSheet(title) { document.getElementById('sheetTitle').textContent = title; sheetWrap.classList.add('open'); }
+  function closeSheet() { sheetWrap.classList.remove('open'); document.activeElement && document.activeElement.blur(); }
   document.getElementById('sheetBg').onclick = closeSheet;
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
 
@@ -527,7 +548,7 @@
         const b = document.createElement('button');
         b.type = 'button'; b.className = 'cat-opt';
         b.setAttribute('aria-pressed', c.id === cat);
-        b.innerHTML = `<span class="dot" style="background:${c.color}"></span>${c.name}`;
+        b.innerHTML = `<span class="sw" style="background:${c.color}"></span>${c.name}`;
         b.onclick = () => { cat = c.id; drawCats(); };
         catsEl.appendChild(b);
       });
@@ -537,7 +558,6 @@
       const n = nameEl.value.trim();
       if (!n) return;
       i.name = n; i.cat = cat;
-      // 记住你改过的分类，下次同名东西自动用这个分类
       const k = norm(n);
       state.history[k] = Object.assign(state.history[k] || { name: n, count: 0, last: 0 }, { cat, name: n });
       save(); closeSheet(); render();
@@ -549,7 +569,7 @@
       state.shop = state.shop.filter(x => x.id !== id);
       save(); closeSheet(); render();
     };
-    openSheet('编辑这一项');
+    openSheet('编辑 · 可改名字和分类');
   }
 
   function editMemo(id) {
@@ -557,7 +577,7 @@
     if (!m) return;
     sheetBody.innerHTML = `
       <textarea class="field" id="eText"></textarea>
-      <label class="toggle"><span>保留（不自动清理）</span><input type="checkbox" id="ePin"></label>
+      <label class="switch"><span>保留<small>开启后不会被自动清理</small></span><input type="checkbox" id="ePin"></label>
       <div class="row">
         <button class="btn danger" id="eDel" type="button">删除</button>
         <button class="btn primary" id="eSave" type="button">保存</button>
@@ -586,7 +606,7 @@
       if (!el) return;
       el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
       const r = el.getBoundingClientRect();
-      if (r.top < 120 || r.bottom > innerHeight) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      if (r.top < 140 || r.bottom > innerHeight - 100) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
     });
   }
   function setTab(tab) {
@@ -594,19 +614,26 @@
     document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tab));
     document.getElementById('shopView').hidden = tab !== 'shop';
     document.getElementById('memoView').hidden = tab !== 'memo';
+    document.getElementById('shopForm').hidden = tab !== 'shop';
+    document.getElementById('memoForm').hidden = tab !== 'memo';
   }
   document.querySelectorAll('.tab').forEach(b => b.onclick = () => setTab(b.dataset.tab));
 
+  function renderDate() {
+    const d = new Date();
+    const wk = '日一二三四五六'[d.getDay()];
+    document.getElementById('today').innerHTML = `${d.getMonth() + 1}月${d.getDate()}日<small>星期${wk}</small>`;
+  }
   function render() {
-    document.getElementById('shopCount').textContent = state.shop.filter(i => !i.done).length;
-    document.getElementById('memoCount').textContent = state.memos.filter(m => !m.done).length;
+    renderDate();
+    document.getElementById('shopCount').textContent = state.shop.filter(i => !i.done).length || '';
+    document.getElementById('memoCount').textContent = state.memos.filter(m => !m.done).length || '';
     renderShop(); renderMemo(); renderChips();
   }
 
-  /* 深色模式 */
   function applyTheme(t) {
     document.documentElement.dataset.theme = t;
-    document.getElementById('themeColor').setAttribute('content', t === 'dark' ? '#1b1916' : '#fbf7f0');
+    document.getElementById('themeColor').setAttribute('content', t === 'dark' ? '#171512' : '#f6f1e8');
   }
   document.getElementById('themeBtn').onclick = () => {
     state.theme = state.theme === 'dark' ? 'light' : 'dark';
@@ -626,7 +653,6 @@
   if (q.get('memo')) { setTab('memo'); addMemo(q.get('memo')); }
   if (q.has('add') || q.has('memo')) history.replaceState(null, '', location.pathname);
 
-  // 回到页面时顺便清理一次；放着不动也每 10 分钟清理
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { load(); cleanup(); render(); } });
   setInterval(() => { cleanup(); render(); }, 10 * 60e3);
 

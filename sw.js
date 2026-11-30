@@ -1,5 +1,5 @@
 // 离线缓存：改了文件后把版本号 +1，手机上就会更新
-const CACHE = 'pocket-list-v1';
+const CACHE = 'pocket-list-v2';
 const FILES = ['./', './index.html', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
