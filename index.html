@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>随手单</title>
+<title>刺猬口袋</title>
 <meta name="theme-color" content="#93c583" id="themeColor">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="随手单">
+<meta name="apple-mobile-web-app-title" content="刺猬口袋">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -1015,7 +1015,7 @@
   }
   async function exportBackup() {
     const d = new Date();
-    const name = `随手单备份-${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}.json`;
+    const name = `刺猬口袋备份-${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}.json`;
     const data = JSON.stringify({ app: 'pocket-list', version: 1, exportedAt: d.toISOString(), state }, null, 1);
     const file = new File([data], name, { type: 'application/json' });
     // iPhone 上用系统分享面板，可以“存储到文件”（iCloud 云盘）或发给自己
@@ -1045,7 +1045,7 @@
       state.history = Object.assign({}, s.history || {}, state.history);
       (s.tags || []).forEach(t => { if (!state.tags.includes(t)) state.tags.push(t); });
       save(); closeSheet(); render();
-    } catch (e) { closeSheet(); toastMsg('这个文件不是随手单的备份'); }
+    } catch (e) { closeSheet(); toastMsg('这个文件不是刺猬口袋的备份'); }
   });
   document.getElementById('menuBtn').onclick = () => {
     const last = state.lastBackup ? fmtTime(state.lastBackup) : '还没备份过';

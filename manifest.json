@@ -1,6 +1,6 @@
 {
-  "name": "随手单",
-  "short_name": "随手单",
+  "name": "刺猬口袋",
+  "short_name": "刺猬口袋",
   "description": "购物清单和备忘录，随手记，用完自动清理",
   "start_url": "./",
   "scope": "./",
