@@ -109,9 +109,9 @@
   .status-h .day small { font-weight: 600; font-size: .7em; opacity: .85; margin-left: .45em; }
   .status-h .left { font-size: .74em; white-space: nowrap; }
   .track { position: relative; height: 34px; margin-top: 8px; display: flex; align-items: center; }
-  .track .dot { flex: none; width: 30px; height: 30px; border-radius: 50%; background: #3b4a3f; color: #fff; display: grid; place-items: center; box-shadow: 0 0 0 3px rgba(255,255,255,.9); z-index: 1; }
+  .track .dot { flex: none; width: 30px; height: 30px; border-radius: 50%; background: #34405a; color: #fff; display: grid; place-items: center; box-shadow: 0 0 0 3px rgba(255,255,255,.9); z-index: 1; }
   .track .dot svg { width: 15px; height: 15px; }
-  .track .line { position: absolute; left: 15px; right: 15px; top: 50%; height: 0; border-top: 6px dotted rgba(255,255,255,.45); transform: translateY(-50%); }
+  .track .line { position: absolute; left: 15px; right: 15px; top: 50%; height: 0; border-top: 6px dotted rgba(47,93,54,.45); transform: translateY(-50%); }
   .track .fill { position: absolute; left: 15px; top: 50%; height: 6px; border-radius: 3px; background: #fff; transform: translateY(-50%); width: 0; transition: width .5s ease; }
   .track .me { position: absolute; top: 50%; left: 15px; width: 42px; height: 42px; border-radius: 50%; background: #f6e4d8; box-shadow: 0 0 0 3px #fff; transform: translate(-50%, -50%); transition: left .5s ease; z-index: 2; overflow: hidden; display: grid; place-items: center; }
   .track .me img { width: 150%; margin-left: 30%; margin-top: 6%; }
@@ -132,7 +132,7 @@
   main { padding-bottom: calc(var(--dock-h) + 40px + env(safe-area-inset-bottom)); }
 
   /* ---------- 常买 ---------- */
-  .quick { margin: 10px 0 4px; background: var(--panel); border-radius: 22px; padding: 10px 0 12px 14px; }
+  .quick { margin: 10px 0 2px; background: var(--panel); border-radius: 22px; padding: 10px 0 12px 14px; }
   .quick-h { display: flex; align-items: center; justify-content: space-between; padding-right: 6px; }
   .label-sm { font-size: .7em; letter-spacing: .06em; color: var(--panel-ink); font-weight: 700; }
   .linkbtn { border: 0; background: none; color: var(--accent); font-size: .78em; font-weight: 700; min-height: 44px; min-width: 44px; padding: 0 8px; }
@@ -153,29 +153,32 @@
   .quick-empty { color: var(--panel-ink); opacity: .85; font-size: .8em; padding: 4px 0 2px; }
 
   /* ---------- 列表：白色圆角卡片 ---------- */
-  .group { margin-top: 20px; }
+  .group { margin-top: 18px; }
+  .sec-h { display: flex; align-items: center; gap: 10px; padding: 0 6px 10px; margin-top: 18px; color: var(--on-bg); font-weight: 800; font-size: .9em; letter-spacing: .02em; }
+  .group .sec-h { margin-top: 0; }
+  .sec-h svg { width: 22px; height: 22px; flex: none; }
   .group-h { display: flex; align-items: center; gap: 8px; padding: 0 6px 8px; color: var(--on-bg); }
   .group-h .name { font-weight: 800; font-size: .86em; letter-spacing: .04em; }
   .group-h .cnt { font-size: .66em; font-weight: 800; font-variant-numeric: tabular-nums; background: rgba(255,255,255,.3); border-radius: 99px; padding: 0 8px; line-height: 1.6; }
   [data-theme="dark"] .group-h .cnt { background: rgba(255,255,255,.08); }
   .group-h .sw { display: none; }
-  .list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-  .item { display: flex; align-items: center; gap: 4px; background: var(--sheet); border-radius: 24px; min-height: 72px; padding: 8px 10px 8px 8px; box-shadow: var(--shadow); transition: opacity .2s; }
-  .item .lead { order: 1; flex: none; width: 56px; height: 56px; border-radius: 18px; display: block; margin-right: 6px; }
+  .list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .item { display: flex; align-items: center; gap: 4px; background: var(--sheet); border-radius: 22px; min-height: 64px; padding: 7px 9px 7px 7px; box-shadow: var(--shadow); transition: opacity .2s; }
+  .item .lead { order: 1; flex: none; width: 50px; height: 50px; border-radius: 16px; display: block; margin-right: 6px; }
   .item .body { order: 2; }
   .item .more { order: 3; }
   .item .check { order: 4; }
   .item:not(:has(.lead)) .body { padding-left: 12px; }
   .check { flex: none; width: 58px; min-height: 56px; border: 0; background: none; display: grid; place-items: center; padding: 0; }
-  .box { width: 54px; height: 46px; border-radius: 15px; background: var(--btn); border-bottom: 5px solid var(--btn-edge); display: grid; place-items: center; transition: background .15s, border-color .15s, transform .1s; }
+  .box { width: 52px; height: 44px; border-radius: 15px; background: var(--btn); border-bottom: 5px solid var(--btn-edge); display: grid; place-items: center; transition: background .15s, border-color .15s, transform .1s; }
   .box::after { content: ""; width: 9px; height: 17px; border: solid var(--btn-check); border-width: 0 3.5px 3.5px 0; border-radius: 1px; transform: translateY(-2px) rotate(45deg); }
   .check:active .box { transform: translateY(3px); border-bottom-width: 2px; }
   .item.done .box { background: var(--go); border-bottom-color: var(--go-edge); }
   .item.done .box::after { border-color: #fff; }
-  .body { flex: 1; min-width: 0; padding: 8px 0; word-break: break-word; white-space: pre-wrap; font-weight: 700; line-height: 1.35; }
+  .body { flex: 1; min-width: 0; padding: 6px 0; word-break: break-word; white-space: pre-wrap; font-weight: 700; line-height: 1.35; }
   .item.done { opacity: .72; }
   .item.done .body .t { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--muted); }
-  .meta { display: block; font-size: .66em; font-weight: 600; color: var(--muted); margin-top: 3px; letter-spacing: .02em; }
+  .meta { display: block; font-size: .64em; font-weight: 600; color: var(--muted); margin-top: 2px; letter-spacing: .02em; }
   .tag { display: inline-block; font-size: .6em; font-weight: 800; letter-spacing: .08em; color: var(--accent); background: var(--accent-soft); border-radius: 6px; padding: 1px 7px; margin-right: 8px; vertical-align: .18em; }
   .more { flex: none; width: 40px; min-height: 48px; border: 0; background: none; color: var(--muted); display: grid; place-items: center; padding: 0; }
   .more svg { width: 18px; height: 18px; }
@@ -418,6 +421,7 @@
   const ARROW_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';
   const BAG_SVG = '<img class="empty-img" src="img/empty-shop.webp" alt="" width="560" height="559">';
   const NOTE_SVG = '<img class="empty-img" src="img/empty-memo.webp" alt="" width="560" height="415">';
+  const LIST_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.2l2.3 2.3 4.7-4.9"/></svg>';
   const CAT_IMG = id => `<img class="lead" src="img/cat-${id}.webp" alt="" width="160" height="160">`;
 
   /* ---------- 分类 ---------- */
@@ -586,14 +590,15 @@
         ? `<div class="empty">${BAG_SVG}<b>都买齐了</b>已买的会在 6 小时后自动清掉</div>`
         : `<div class="empty">${BAG_SVG}<b>清单是空的</b>想到要买什么，在下面打一下就好</div>`;
     }
-    for (const c of CATS) {
-      const items = todo.filter(i => i.cat === c.id).sort((a, b) => a.addedAt - b.addedAt);
-      if (!items.length) continue;
+    if (todo.length) {
+      // 一行总标题，卡片按分类顺序排在一起，不再分组隔开
+      const order = Object.fromEntries(CATS.map((c, n) => [c.id, n]));
+      const sorted = todo.slice().sort((a, b) => ((order[a.cat] ?? 99) - (order[b.cat] ?? 99)) || (a.addedAt - b.addedAt));
       const g = document.createElement('div');
       g.className = 'group';
-      g.innerHTML = `<div class="group-h"><span class="sw" style="background:${c.color}"></span><span class="name">${c.name}</span><span class="cnt">${items.length}</span></div>`;
+      g.innerHTML = `<div class="sec-h">${LIST_SVG}<span>还要买 ${todo.length} 样</span></div>`;
       const ul = document.createElement('ul'); ul.className = 'list';
-      items.forEach(i => ul.appendChild(shopRow(i)));
+      sorted.forEach(i => ul.appendChild(shopRow(i)));
       g.appendChild(ul); el.appendChild(g);
     }
     doneSection(el, 'shop', '已买', done, shopRow, () => {
@@ -612,7 +617,7 @@
     li.querySelector('.more').onclick = onMore;
     return li;
   }
-  const shopRow = i => row(i.id, i.done, `<span class="t">${esc(i.name)}</span>`, () => toggleShop(i.id), () => editShop(i.id), () => toggleShop(i.id), CAT_IMG(CAT_BY_ID[i.cat] ? i.cat : 'other'));
+  const shopRow = i => row(i.id, i.done, `<span class="t">${esc(i.name)}</span><span class="meta">${(CAT_BY_ID[i.cat] || CAT_BY_ID.other).name} · ${i.done && i.doneAt ? fmtTime(i.doneAt) + ' 买了' : fmtTime(i.addedAt) + ' 加的'}</span>`, () => toggleShop(i.id), () => editShop(i.id), () => toggleShop(i.id), CAT_IMG(CAT_BY_ID[i.cat] ? i.cat : 'other'));
 
   /* ---------- 备忘 ---------- */
   const memoInput = document.getElementById('memoInput');
@@ -655,7 +660,10 @@
     if (!todo.length) {
       el.innerHTML = `<div class="empty">${NOTE_SVG}<b>${done.length ? '都处理完了' : '没有备忘'}</b>想到什么，先记下来再说</div>`;
     } else {
-      const ul = document.createElement('ul'); ul.className = 'list'; ul.style.marginTop = '12px';
+      const h = document.createElement('div'); h.className = 'sec-h';
+      h.innerHTML = `${LIST_SVG}<span>还有 ${todo.length} 条备忘</span>`;
+      el.appendChild(h);
+      const ul = document.createElement('ul'); ul.className = 'list';
       todo.forEach(m => ul.appendChild(memoRow(m)));
       el.appendChild(ul);
     }

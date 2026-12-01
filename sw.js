@@ -1,5 +1,5 @@
 // 离线缓存：改了文件后把版本号 +1，手机上就会更新
-const CACHE = 'pocket-list-v4';
+const CACHE = 'pocket-list-v5';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png',
   './img/scene.webp', './img/hedgehog.webp', './img/empty-shop.webp', './img/empty-memo.webp',
   './img/cat-veg.webp', './img/cat-meat.webp', './img/cat-staple.webp', './img/cat-drink.webp', './img/cat-home.webp', './img/cat-care.webp', './img/cat-other.webp'];
